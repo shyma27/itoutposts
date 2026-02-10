@@ -3,11 +3,12 @@ import subprocess
 import sys
 
 ########## VARIABLES #############
+parsed_logs = []
+option_name = ""
+column_name = ""
 nginx_log_file = "nginx.log"
 nginx_log_file_csv = "nginx.csv"
-nginx_log_file_sorted = "nginx-sorted.csv"
 commit_message = "add " + nginx_log_file_csv + " file"
-commit_message_sorted = "add " + nginx_log_file_sorted + " file"
 
 columns = [
     "request_ip", "request_date", "request_status", "request_bytes", 
@@ -15,15 +16,15 @@ columns = [
     "dest_name", "response_headers", "response_ip_port", "response_length", 
     "response_time", "response_status", "request_id"
 ]
-parsed_logs = []
-option_name = ""
-column_name = ""
 
 ########## ARGUMENTS PROCESSING ##########
 if len(sys.argv) == 3:
     if sys.argv[1] == "sort":
         option_name = sys.argv[1]
         column_name = sys.argv[2]
+        #create commit message specific to sort column
+        nginx_log_file_sorted = "nginx-sorted-by-" + column_name + ".csv"
+        commit_message_sorted = "add " + nginx_log_file_sorted + " file"
     else:
         sys.exit("Incorrect arguments. Usage: python log-parsing.py [sort] [column]")
 elif len(sys.argv) == 1:
